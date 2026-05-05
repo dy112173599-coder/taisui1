@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>太岁·孤狩者 | 完整剧情回顾版</title>
+    <title>太岁·孤狩者 | 终章完整版</title>
     <style>
-        /* 样式与之前相同，省略重复... 保留所有已有样式 */
         * { box-sizing: border-box; user-select: none; }
         body {
             background: radial-gradient(circle at 20% 30%, #0a0c1a, #020408);
@@ -24,7 +23,7 @@
             backdrop-filter: blur(8px);
             border-radius: 2rem;
             border: 1px solid #7f6b3e;
-            box-shadow: 0 30px 45px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 30px 45px rgba(0,0,0,0.6);
             overflow: hidden;
         }
         .stats-panel {
@@ -56,79 +55,28 @@
         .choice:hover { background: #2e3d4e; transform: translateX(4px); border-color: #dba642; }
         .row-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; justify-content: space-between; }
         .sec-btn { background: #101826; border: 1px solid #5f5a44; padding: 4px 8px; border-radius: 28px; color: #cfd9f0; cursor: pointer; font-size: 0.7rem; }
-        .combat-style { background: #1e2a2a; border-radius: 30px; padding: 4px 12px; display: inline-block; margin-bottom: 8px; font-size: 0.7rem; }
-        
-        /* 场所弹窗 */
-        .venue-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.92); backdrop-filter: blur(6px);
-            display: flex; justify-content: center; align-items: center; z-index: 1000;
-            animation: fadeIn 0.2s;
-        }
-        .venue-container {
-            background: #0f1a24; border-radius: 32px; width: 500px; max-width: 90%;
-            border: 2px solid #c9a03d; overflow: hidden;
-        }
-        .venue-header { background: #1a2a1a; padding: 12px; text-align: center; font-size: 1.2rem; font-weight: bold; color: #ffcc66; }
-        .venue-content { padding: 20px; text-align: center; color: #eef; min-height: 180px; }
-        .progress-steps { display: flex; justify-content: center; gap: 8px; margin-top: 15px; }
-        .step-dot { width: 28px; height: 28px; border-radius: 50%; background: #3a4a55; display: inline-flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem; }
-        .step-dot.active { background: #dba642; }
-        .step-dot.completed { background: #44aa44; }
-        .venue-actions { padding: 16px; display: flex; gap: 12px; justify-content: center; }
-        .venue-btn { background: #2a3a44; border: none; padding: 8px 18px; border-radius: 40px; color: white; font-weight: bold; cursor: pointer; }
-        .venue-btn:hover { background: #4a6a7a; }
-        
-        /* 战斗弹窗 */
-        .battle-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.95); backdrop-filter: blur(6px);
-            display: flex; justify-content: center; align-items: center; z-index: 1000;
-        }
-        .battle-container {
-            background: #0f1a24; border-radius: 32px; width: 560px; max-width: 90%;
-            border: 2px solid #c9a03d; overflow: hidden;
-        }
-        .battle-header { background: #1a2a1a; padding: 10px; text-align: center; font-size: 1rem; font-weight: bold; color: #ffcc66; }
-        .battle-art { background: #030c14; padding: 10px; text-align: center; font-family: monospace; font-size: 0.6rem; white-space: pre; color: #88aacc; }
-        .battle-enemy, .battle-player { padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; }
-        .hp-bar { background: #4a2a2a; border-radius: 10px; height: 8px; width: 140px; overflow: hidden; margin-top: 3px; }
-        .hp-fill { background: #dd4444; width: 100%; height: 8px; transition: width 0.2s; }
-        .battle-actions { padding: 12px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-        .battle-btn { background: #2a3a44; border: none; padding: 6px 12px; border-radius: 40px; color: white; cursor: pointer; font-size: 0.75rem; }
-        .battle-log { background: #030c14; padding: 8px; font-size: 0.7rem; color: #aaccdd; text-align: center; }
-        .damage-number { animation: floatUp 0.5s ease-out forwards; position: fixed; pointer-events: none; color: #ff6644; font-weight: bold; font-size: 1rem; z-index: 1001; }
-        @keyframes floatUp { 0% { opacity: 1; transform: translateY(0px); } 100% { opacity: 0; transform: translateY(-40px); } }
-        
-        .madness-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 2000; display: flex; justify-content: center; align-items: center; animation: madnessPulse 0.1s infinite; }
-        .madness-text { font-size: 1.3rem; color: #ff3366; text-align: center; }
-        @keyframes madnessPulse { 0%,100% { background-color: rgba(0,0,0,0.95); } 50% { background-color: rgba(80,0,0,0.9); } }
-        
-        /* 剧情回顾弹窗 */
-        .story-recap-overlay {
+        .venue-overlay, .battle-overlay, .madness-overlay, .story-recap-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.95); backdrop-filter: blur(8px);
             display: flex; justify-content: center; align-items: center; z-index: 3000;
-            animation: fadeIn 0.3s;
         }
-        .story-recap-container {
-            background: #0a121c; border-radius: 32px; width: 700px; max-width: 90%;
+        .venue-container, .battle-container {
+            background: #0f1a24; border-radius: 32px; width: 550px; max-width: 90%;
             border: 2px solid #dba642; overflow: hidden;
-            max-height: 85%; display: flex; flex-direction: column;
         }
-        .story-recap-header {
-            background: #1a2a1a; padding: 12px; text-align: center; font-size: 1.2rem;
-            font-weight: bold; color: #ffcc66; border-bottom: 1px solid #dba642;
-        }
-        .story-recap-content {
-            padding: 20px; overflow-y: auto; color: #e6e0c5;
-            font-family: 'Segoe UI', 'Georgia', serif; font-size: 0.9rem;
-            line-height: 1.6; white-space: pre-wrap;
-        }
-        .story-recap-close {
-            background: #2a3a44; border: none; padding: 8px 20px; margin: 12px auto;
-            border-radius: 40px; color: white; cursor: pointer; width: fit-content;
-        }
+        .venue-header, .battle-header { background: #1a2a1a; padding: 12px; text-align: center; font-size: 1.2rem; font-weight: bold; color: #ffcc66; }
+        .venue-art, .battle-art { background: #030c14; padding: 15px; text-align: center; font-family: monospace; font-size: 0.7rem; white-space: pre; color: #aaf; }
+        .venue-story { padding: 16px; color: #e6e0c5; font-size: 0.85rem; line-height: 1.4; }
+        .progress-steps { display: flex; justify-content: center; gap: 8px; margin: 15px 0; }
+        .step-dot { width: 28px; height: 28px; border-radius: 50%; background: #3a4a55; display: inline-flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem; }
+        .step-dot.active { background: #dba642; }
+        .step-dot.completed { background: #44aa44; }
+        .hp-bar { background: #4a2a2a; border-radius: 10px; height: 8px; width: 140px; overflow: hidden; margin-top: 3px; }
+        .hp-fill { background: #dd4444; width: 100%; height: 8px; transition: width 0.2s; }
+        .damage-number { animation: floatUp 0.5s ease-out forwards; position: fixed; pointer-events: none; color: #ff6644; font-weight: bold; font-size: 1rem; z-index: 1001; }
+        @keyframes floatUp { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-40px); } }
+        .madness-text { font-size: 1.3rem; color: #ff3366; text-align: center; animation: shakeText 0.1s infinite; }
+        @keyframes shakeText { 0%,100% { transform: translate(0,0); } 25% { transform: translate(-2px,1px); } 75% { transform: translate(2px,-1px); } }
         footer { font-size: 0.6rem; text-align: center; padding: 8px; color: #78736a; border-top: 1px solid #26221a; }
     </style>
 </head>
@@ -136,112 +84,93 @@
 <div class="game-window">
     <div class="stats-panel">
         <div class="stat-card"><span>🏅</span> <span id="rankLabel">注册猎人</span></div>
-        <div class="stat-card"><span>🔍</span> 调查 <span id="researchVal">0</span>/200</div>
+        <div class="stat-card"><span>🔍</span> 调查 <span id="researchVal">0</span>/250</div>
         <div class="stat-card"><span>⚡</span> 异能 <span id="powerVal">0</span>%</div>
         <div class="stat-card"><span>❤️</span> 体力 <span id="staminaVal">100</span></div>
         <div class="stat-card"><span>🧠</span> 精神 <span id="sanityVal">100</span></div>
         <div class="stat-card"><span>💰</span> 金币 <span id="goldVal">500</span></div>
         <div class="stat-card"><span>⚔️</span> 流派 <span id="styleLabel">均衡</span></div>
+        <div class="stat-card"><span>📖</span> 技能 <span id="skillCount">0</span></div>
     </div>
     <div class="story-pane">
         <div class="story-text" id="storyArea">加载中...</div>
         <div class="event-log" id="eventLog">✨ 命运之线缠绕</div>
     </div>
     <div class="choices-zone" id="choicesPanel"></div>
-    <footer>🐉 结束后可回顾完整故事 | 根据你的原始设定编写</footer>
+    <footer>🐉 独立插画 | Boss动画 | 技能学习 | 只有超越结局可看完整故事</footer>
 </div>
 
 <script>
-    // ========== 完整故事文本（约1000字，基于用户设定） ==========
-    const fullStoryText = `《太岁·孤狩者》—— 完整剧情回顾
-
-　　昏暗的猎人网站大厅里，一则不起眼的“普通”任务挂在公告栏最角落——「调查代号“太岁”的未知存在」。没有人知道太岁是什么，也没有人在意。但你和你的三名同伴——四个刚注册的猎人——却隐隐感到一丝不安。
-
-　　你们接下了任务，前往废弃的研究所。那里残留的实验日志揭示了一个恐怖的真相：太岁是一种天外来物，它并非简单的生物，而是一种拥有自我意志的“寄生思想”。每降临一个星球，它就会缓慢地吞噬星球的生命、记忆、思想，让整个世界在不知不觉中死去。然而，生物若食用极少量太岁，却能获得长生与无病无灾。这一致命的“馈赠”，正是太岁散播的诱饵。
-
-　　你们调查得越深，接触到的太岁痕迹就越多，也越发现这并非普通任务。实际上，只有达到“通幽”等级的猎人才能活着回来。但你们四位体内隐藏着某种特殊力量——尽管你们自己并不完全知晓。
-
-　　终于，你们遇到了第一个真正的敌人：半同化体·天尊。他曾是一名强大的猎人，因过度吞食太岁而失去自我，变成了半人半太岁的怪物。在激战中，你们拼尽全力将他击败。临死前，天尊嘶哑地低语：“别……别重蹈覆辙……太岁会……同化一切……不要吃太多……”他的遗言让你们明白了太岁的同化机制——食用微量可长寿，过量则被吞噬意志。
-
-　　带着这份真相，你们继续深入。在深渊般的巢穴中心，你们见到了太岁的本体：一团蠕动的、不断低语的肉山。它的力量远超想象。战斗惨烈而绝望，你们几乎被同化。
-
-　　然而，结局并非只有一个。
-
-　　—— 超越结局 ——
-　　你们凭借着顽强的意志和逐渐觉醒的异能，最终斩开了太岁的核心。那一刻，星辰般的光芒涌入体内，你们解析了太岁的吞噬原理，并将其转化为自己的力量。猎人协会将你们从“洞真”晋升至传说中的“有山”之位。你们不再是普通猎人，而是行走于人间的神话。
-
-　　—— 觉醒结局 ——
-　　若在决战中落败，太岁的同化之力会将你们吞没。但在意识消散的边缘，你们体内封印的古老血脉轰然觉醒——那是一直潜藏的真正力量。以太风暴逆卷，太岁惊恐地嘶鸣，被你们碾压。你们以觉醒之姿守护了世界，也明白了自己从来就不是普通人。
-
-　　无论哪一个结局，你们的名字都刻在了猎人网站的传说中。而太岁的残骸，仍会在某个星系漂流，等待下一个猎物……
-
-　　但那是另一个故事了。`;
-
-    // ========== 游戏状态（完整保留原有的全部逻辑） ==========
+    // ========== 游戏核心状态 ==========
     let game = {
         stage: 0, research: 0, hunterRank: 0, hiddenPower: 0,
         stamina: 100, sanity: 100, gold: 500,
         combatStyle: "均衡",
         inventory: { "以太结晶": 0, "护符": 0 },
-        plotFlags: { metInformant: false, branch1Triggered: false },
+        skills: [],
+        equippedSkills: [],
+        plotFlags: { metInformant: false, branch1Triggered: false, spiritWorldVictory: false },
         ending: null, miniBossDefeated: false,
-        relationship: { informant: 0 }
+        relationship: { informant: 0 },
+        mercyCount: 0, destroyCount: 0
     };
-    const rankNames = ["注册猎人","铜牌猎人","铁牌猎人","金牌猎人","天和猎人","通幽猎人","洞真猎人"];
+    const rankNames = ["注册猎人","铜牌猎人","铁牌猎人","金牌猎人","天和猎人","通幽猎人","洞真猎人","有山"];
     let madnessTriggered = false;
+    
+    const allSkills = [
+        { id: "以太吸收", desc: "击败敌人后恢复5体力", type: "passive", effect: "heal" },
+        { id: "精神尖啸", desc: "造成精神伤害，消耗5精神", type: "active", dmg: 18, cost: 5 },
+        { id: "以太护甲", desc: "减少20%所受伤害", type: "passive", effect: "defense" },
+        { id: "双倍打击", desc: "15%几率造成双倍伤害", type: "passive", effect: "double" },
+        { id: "以太风暴", desc: "群体伤害，消耗10精神", type: "active", dmg: 25, cost: 10, aoe: true }
+    ];
+    
+    const mobs = [
+        { name: "👾 太岁幼体", hp: 45, atk: 8, resGain: 8, powerGain: 2, stamCost: 5, sanityCost: 3, art: "  ████\n ██████\n ██████", skillDrop: "以太吸收", dropRate: 0.3 },
+        { name: "🕷️ 同化蛛群", hp: 55, atk: 10, resGain: 10, powerGain: 2, stamCost: 7, sanityCost: 4, art: "  ╱╲  \n ████ \n ████ ", skillDrop: "精神尖啸", dropRate: 0.25 },
+        { name: "👁️ 千眼怪", hp: 60, atk: 9, resGain: 12, powerGain: 3, stamCost: 6, sanityCost: 6, art: "  ░░░  \n ░0 0░ \n ░───░ ", skillDrop: "以太护甲", dropRate: 0.2 },
+        { name: "💪 太岁狂战士", hp: 80, atk: 14, resGain: 15, powerGain: 4, stamCost: 10, sanityCost: 4, art: "  ███  \n █████ \n █████ ", skillDrop: "双倍打击", dropRate: 0.2 },
+        { name: "🌀 以太幽灵", hp: 50, atk: 11, resGain: 10, powerGain: 4, stamCost: 4, sanityCost: 8, art: "  ░░░  \n ░~ ~░ \n ░───░ ", skillDrop: "以太风暴", dropRate: 0.15 }
+    ];
     
     function refreshUI() {
         document.getElementById('rankLabel').innerText = rankNames[game.hunterRank];
-        document.getElementById('researchVal').innerText = Math.min(200, game.research);
+        document.getElementById('researchVal').innerText = Math.min(250, game.research);
         document.getElementById('powerVal').innerText = Math.min(100, game.hiddenPower);
         document.getElementById('staminaVal').innerText = Math.max(0, game.stamina);
         document.getElementById('sanityVal').innerText = Math.max(0, game.sanity);
         document.getElementById('goldVal').innerText = game.gold;
         document.getElementById('styleLabel').innerText = game.combatStyle;
-        let sanityCard = document.getElementById('sanityCard');
-        if (game.sanity <= 20) sanityCard?.classList.add('warning');
-        else sanityCard?.classList.remove('warning');
+        document.getElementById('skillCount').innerText = game.skills.length;
+        if (game.sanity <= 20) document.querySelector('.stat-card:has(#sanityVal)')?.classList.add('warning');
     }
     function flickerLog() { let log = document.getElementById('eventLog'); log.classList.add('flicker'); setTimeout(() => log.classList.remove('flicker'), 300); }
     function showDamageNumber(value, isHeal = false) {
         let div = document.createElement('div'); div.className = 'damage-number';
         div.innerText = isHeal ? `+${value}` : `-${value}`;
-        div.style.color = isHeal ? '#88ff88' : '#ff8866';
         div.style.left = (40 + Math.random() * 40) + '%';
         div.style.top = '50%';
         document.body.appendChild(div);
         setTimeout(() => div.remove(), 500);
     }
     
-    // 疯狂系统
     function triggerMadness() {
         if (madnessTriggered) return;
         madnessTriggered = true;
-        let overlay = document.createElement('div');
-        overlay.className = 'madness-overlay';
-        overlay.innerHTML = `<div class="madness-text">🌑 精神崩溃 🌑<br>太岁的低语吞噬意识...<br>「成为永恒」</div>`;
+        let overlay = document.createElement('div'); overlay.className = 'madness-overlay';
+        overlay.innerHTML = `<div class="madness-text">🌑 精神崩溃 🌑<br>太岁的低语吞噬意识...</div>`;
         document.body.appendChild(overlay);
         let interval = setInterval(() => { if (game.stamina > 0) { game.stamina = Math.max(0, game.stamina - 3); refreshUI(); showDamageNumber(3); } }, 400);
         setTimeout(() => {
-            clearInterval(interval);
-            overlay.remove();
+            clearInterval(interval); overlay.remove();
             if (game.hiddenPower >= 50) { game.stamina = 1; game.sanity = 10; refreshUI(); document.getElementById('eventLog').innerHTML = "🌀 异能爆发，你活了下来。"; }
             else { document.getElementById('eventLog').innerHTML = "💀 你被太岁同化... 游戏重启。"; setTimeout(() => resetGame(), 2000); }
             madnessTriggered = false;
         }, 3000);
     }
     function checkSanity() { if (game.sanity <= 0 && !madnessTriggered && !game.ending) triggerMadness(); }
-    
-    function setCombatStyle(style) { game.combatStyle = style; refreshUI(); document.getElementById('eventLog').innerHTML = `战斗流派切换为：${style}`; flickerLog(); renderGame(); }
-    
-    // 战斗系统（与原相同，省略中间重复代码，保持原有功能）
-    const mobs = [
-        { name: "👾 太岁幼体", hp: 45, atk: 8, resGain: 8, powerGain: 2, stamCost: 5, sanityCost: 3, art: "  ████\n ██████\n ██████" },
-        { name: "🕷️ 同化蛛群", hp: 55, atk: 10, resGain: 10, powerGain: 2, stamCost: 7, sanityCost: 4, art: "  ╱╲  \n ████ \n ████ " },
-        { name: "👁️ 千眼怪", hp: 60, atk: 9, resGain: 12, powerGain: 3, stamCost: 6, sanityCost: 6, art: "  ░░░  \n ░0 0░ \n ░───░ " },
-        { name: "💪 太岁狂战士", hp: 80, atk: 14, resGain: 15, powerGain: 4, stamCost: 10, sanityCost: 4, art: "  ███  \n █████ \n █████ " },
-        { name: "🌀 以太幽灵", hp: 50, atk: 11, resGain: 10, powerGain: 4, stamCost: 4, sanityCost: 8, art: "  ░░░  \n ░~ ~░ \n ░───░ " }
-    ];
+    function setCombatStyle(style) { game.combatStyle = style; refreshUI(); renderGame(); }
+    function learnSkill(skillId) { if (!game.skills.includes(skillId)) { game.skills.push(skillId); refreshUI(); document.getElementById('eventLog').innerHTML = `📖 学会了新技能：${skillId}！`; flickerLog(); } }
     
     function startMobBattle(mob, narrative = "") {
         let mobMaxHp = mob.hp, mobHp = mobMaxHp, playerMaxHp = 100, playerHp = playerMaxHp;
@@ -259,9 +188,10 @@
                 <div class="battle-enemy"><span>${mob.name}</span><div><span id="mobHpText">❤️ ${mobHp}</span><div class="hp-bar"><div id="mobHpFill" style="width:100%" class="hp-fill"></div></div></div></div>
                 <div class="battle-player"><span>🧙 孤狩者 (${style})</span><div><span id="playerHpText">❤️ ${playerHp}</span><div class="hp-bar"><div id="playerHpFill" style="width:100%; background:#44aa44;" class="hp-fill"></div></div></div></div>
                 <div class="battle-actions">
-                    <button class="battle-btn" id="attackBtn">⚔️ 普通攻击</button>
-                    <button class="battle-btn" id="skillBtn">✨ 流派技 (消耗${styleBonus.skillCost}精神)</button>
-                    <button class="battle-btn" id="healBtn">💊 急救 (消耗10金 + 5精神)</button>
+                    <button class="battle-btn" id="attackBtn">⚔️ 攻击</button>
+                    <button class="battle-btn" id="skillBtn">✨ 流派技 (${styleBonus.skillCost}精神)</button>
+                    <button class="battle-btn" id="activeSkillBtn">🔮 主动技能</button>
+                    <button class="battle-btn" id="healBtn">💊 急救 (10金+5精神)</button>
                     <button class="battle-btn" id="fleeBtn">🏃 逃跑</button>
                 </div>
                 <div class="battle-log" id="battleLog">${narrative || "战斗开始！"}</div>
@@ -278,10 +208,11 @@
         function endBattle(victory) {
             overlay.remove();
             if (victory) {
-                game.research = Math.min(200, game.research + mob.resGain);
+                game.research = Math.min(250, game.research + mob.resGain);
                 game.hiddenPower = Math.min(100, game.hiddenPower + mob.powerGain);
                 game.stamina = Math.max(0, game.stamina - mob.stamCost);
                 game.sanity = Math.max(0, game.sanity - mob.sanityCost);
+                if (mob.skillDrop && Math.random() < mob.dropRate && !game.skills.includes(mob.skillDrop)) learnSkill(mob.skillDrop);
                 refreshUI(); checkSanity();
                 document.getElementById('eventLog').innerHTML = `🎉 击败 ${mob.name}！调查+${mob.resGain}，异能+${mob.powerGain}`;
             } else {
@@ -300,6 +231,15 @@
             currentPlayerHp -= Math.max(1, counter); showDamageNumber(counter); log(`😖 ${mob.name} 反击造成 ${counter} 伤害！`); updateUI();
             if (currentPlayerHp <= 0) endBattle(false);
         }
+        function useActiveSkill() {
+            let activeSkills = game.skills.filter(s => allSkills.find(sk => sk.id === s && sk.type === "active"));
+            if (activeSkills.length === 0) { log("没有主动技能！"); return; }
+            let skill = allSkills.find(s => s.id === activeSkills[0]);
+            if (game.sanity < skill.cost) { log("精神不足！"); return; }
+            game.sanity -= skill.cost; refreshUI();
+            let dmg = skill.dmg + Math.floor(game.hiddenPower / 10);
+            playerAttack(dmg);
+        }
         document.getElementById('attackBtn').onclick = () => playerAttack(playerBaseAtk + styleBonus.atk + Math.floor(Math.random() * 8));
         document.getElementById('skillBtn').onclick = () => {
             if (game.sanity < styleBonus.skillCost) { log("精神不足！"); return; }
@@ -308,8 +248,9 @@
             if (style === "以太护盾") { currentPlayerHp = Math.min(playerMaxHp, currentPlayerHp + 10); updateUI(); log("🛡️ 以太护盾激活，恢复10生命！"); }
             playerAttack(dmg);
         };
+        document.getElementById('activeSkillBtn').onclick = useActiveSkill;
         document.getElementById('healBtn').onclick = () => {
-            if (game.gold < 10 || game.sanity < 5) { log("金币或精神不足！"); return; }
+            if (game.gold < 10 || game.sanity < 5) { log("资源不足！"); return; }
             game.gold -= 10; game.sanity -= 5; refreshUI();
             let heal = 20 + Math.floor(Math.random() * 15);
             currentPlayerHp = Math.min(playerMaxHp, currentPlayerHp + heal);
@@ -320,90 +261,39 @@
         };
         document.getElementById('fleeBtn').onclick = () => {
             let chance = 0.5 + (game.hiddenPower / 200);
-            if (Math.random() < chance) { endBattle(false); } 
+            if (Math.random() < chance) endBattle(false);
             else { log("逃跑失败！"); let counter = Math.floor(mob.atk * 0.8); currentPlayerHp -= counter; showDamageNumber(counter); updateUI(); if (currentPlayerHp <= 0) endBattle(false); }
         };
         updateUI();
     }
     
-    // 剧情事件（略，与原相同）
-    const storyEvents = [
-        { name: "废弃研究所", text: "你推开生锈的铁门，桌上摊开一本实验日志。", res: 14, stam: -2, power: 1, sanity: -3, gold: 0 },
-        { name: "染血的笔记", text: "走廊尽头有一具穿着猎人制服的白骨。", res: 12, stam: -1, power: 2, sanity: -2, gold: 0 },
-        { name: "以太喷泉", text: "地下二层有一个发光的泉眼，以太能量浓郁。", res: 5, stam: 2, power: 6, sanity: 2, gold: 0 },
-        { name: "神秘祭坛", text: "一个刻满符文的祭坛，中央摆着干枯的心脏。", res: 18, stam: -8, power: 3, sanity: -6, gold: 0 },
-        { name: "废弃保险箱", text: "你撬开一个生锈的保险箱，里面有一些金币和以太结晶。", res: 3, stam: 0, power: 0, sanity: 0, gold: 80, item: { "以太结晶": 1 } },
-        { name: "流浪商人", text: "一个背着大包的商人愿意用金币交换你身上的以太结晶。", gold: 150, special: "trade" },
-        { name: "幸存者", text: "你听到微弱的呼救声。一个浑身是伤的女人靠在墙角。", res: 5, stam: -3, power: 1, sanity: -8, special: "moralChoice" }
-    ];
-    function triggerStoryEvent(ev) {
-        if (ev.special === "moralChoice") { showMoralChoice(ev); return; }
-        if (ev.special === "trade") { 
-            if (game.inventory["以太结晶"] >= 1) { game.inventory["以太结晶"]--; game.gold += 150; document.getElementById('eventLog').innerHTML = "你用1个以太结晶换取了150金币。"; }
-            else { document.getElementById('eventLog').innerHTML = "你没有以太结晶，商人失望地离开了。"; }
-            refreshUI(); renderGame(); return;
-        }
-        game.research = Math.min(200, game.research + (ev.res || 0));
-        game.hiddenPower = Math.min(100, game.hiddenPower + (ev.power || 0));
-        game.stamina = Math.min(100, Math.max(0, game.stamina + (ev.stam || 0)));
-        game.sanity = Math.min(100, Math.max(0, game.sanity + (ev.sanity || 0)));
-        game.gold += (ev.gold || 0);
-        if (ev.item) for (let [k,v] of Object.entries(ev.item)) game.inventory[k] = (game.inventory[k] || 0) + v;
-        refreshUI(); checkSanity();
-        document.getElementById('eventLog').innerHTML = `${ev.name}：${ev.text}`;
-        flickerLog(); renderGame();
-    }
-    function showMoralChoice(ev) {
-        let overlay = document.createElement('div'); overlay.className = 'choice-overlay';
-        overlay.innerHTML = `<div class="choice-dialog"><div style="font-size:1.2rem;">⚠️ 道德抉择 ⚠️</div><div>${ev.text}</div>
-            <div style="display:flex; gap:12px; justify-content:center; margin-top:15px;">
-                <button class="choice" id="choiceA">🔪 结束她的痛苦</button>
-                <button class="choice" id="choiceB">💊 注射镇定剂 (20金)</button>
-                <button class="choice" id="choiceC">🙏 异能净化 (10精神)</button>
-            </div></div>`;
-        document.body.appendChild(overlay);
-        document.getElementById('choiceA').onclick = () => { overlay.remove(); game.research += 10; game.sanity -= 15; refreshUI(); checkSanity(); document.getElementById('eventLog').innerHTML = "你结束了她的痛苦。调查+10，精神-15。"; renderGame(); };
-        document.getElementById('choiceB').onclick = () => { if (game.gold<20) return; game.gold-=20; game.sanity+=5; game.research+=5; refreshUI(); overlay.remove(); document.getElementById('eventLog').innerHTML = "她昏迷过去，你将她送到医院。"; renderGame(); };
-        document.getElementById('choiceC').onclick = () => { if (game.sanity<10) return; game.sanity-=10; game.hiddenPower+=3; game.research+=8; refreshUI(); checkSanity(); overlay.remove(); document.getElementById('eventLog').innerHTML = "异能光芒包裹了她，她恢复部分神智。"; renderGame(); };
-    }
-    
-    // 都市场所（与原相同）
     const venues = [
-        { name: "网吧", cost: 30, steps: 3, icon: "🎮", stamina: -3, sanity: 18, power: 1 },
-        { name: "饭店", cost: 40, steps: 3, icon: "🍜", stamina: 22, sanity: 5 },
-        { name: "酒店", cost: 80, steps: 4, icon: "🏨", stamina: 35, sanity: 25 },
-        { name: "猎人酒吧", cost: 25, steps: 3, icon: "🍺", research: 6, sanity: 8, power: 1 },
-        { name: "健身房", cost: 35, steps: 3, icon: "💪", stamina: 18, power: 2, sanity: -2 },
-        { name: "图书馆", cost: 20, steps: 3, icon: "📚", research: 10, sanity: 4 },
-        { name: "黑市", cost: 100, steps: 2, icon: "🔮", item: "以太结晶" },
-        { name: "医院", cost: 50, steps: 2, icon: "🏥", stamina: 40, sanity: 8 },
-        { name: "神社", cost: 40, steps: 3, icon: "⛩️", sanity: 20, power: 2 },
-        { name: "电影院", cost: 30, steps: 4, icon: "🎬", sanity: 22, stamina: -2 }
+        { name: "网吧", cost: 30, steps: 3, icon: "🎮", stamina: -3, sanity: 18, power: 1, art: "┌─────┐\n│ ⌨️🖱️ │\n│ 🖥️🖥️ │\n└─────┘", story: "深夜网吧，烟味和键盘声交织。你记下了以太坐标。" },
+        { name: "饭店", cost: 40, steps: 3, icon: "🍜", stamina: 22, sanity: 5, art: "┌─────┐\n│ 🍲🍚 │\n│ 🥢🥄 │\n└─────┘", story: "老字号面馆。老板娘低声说：“最近山里总传来怪声。”" },
+        { name: "酒店", cost: 80, steps: 4, icon: "🏨", stamina: 35, sanity: 25, art: "┌─────┐\n│ 🛏️🛁 │\n│ 🚪🪞 │\n└─────┘", story: "顶层套房。窗外明月山方向有蓝光闪烁。" },
+        { name: "猎人酒吧", cost: 25, steps: 3, icon: "🍺", research: 6, sanity: 8, power: 1, art: "┌─────┐\n│ 🍻🎯 │\n│ 🗡️🛡️ │\n└─────┘", story: "老猎人说：“太岁任务？有个叫灰鸦的小子接过...”" },
+        { name: "健身房", cost: 35, steps: 3, icon: "💪", stamina: 18, power: 2, sanity: -2, art: "┌─────┐\n│ 🏋️🏋️ │\n│ 🏋️🏋️ │\n└─────┘", story: "汗水滴落。体内有股热流涌动。" },
+        { name: "图书馆", cost: 20, steps: 3, icon: "📚", research: 10, sanity: 4, art: "┌─────┐\n│ 📖📖 │\n│ 📚📚 │\n└─────┘", story: "找到一本旧日记，记载着研究员的疯狂。" },
+        { name: "黑市", cost: 100, steps: 2, icon: "🔮", item: "以太结晶", art: "┌─────┐\n│ 💎🔮 │\n│ 🕯️🕯️ │\n└─────┘", story: "交换以太结晶，获得古代护符。" },
+        { name: "医院", cost: 50, steps: 2, icon: "🏥", stamina: 40, sanity: 8, art: "┌─────┐\n│ 🏥💊 │\n│ 🩺🩹 │\n└─────┘", story: "护士低声说：“太岁……太岁在梦里……”" },
+        { name: "神社", cost: 40, steps: 3, icon: "⛩️", sanity: 20, power: 2, art: "┌─────┐\n│ ⛩️🍃 │\n│ 🎐🎐 │\n└─────┘", story: "巫女递给你一枚御守：“以太退散。”" },
+        { name: "电影院", cost: 30, steps: 4, icon: "🎬", sanity: 22, stamina: -2, art: "┌─────┐\n│ 🎞️🎭 │\n│ 🍿🥤 │\n└─────┘", story: "银幕上放着太岁降临的历史画面。" }
     ];
+    
     function openVenue(venue) {
-        let v = venue;
-        let step = 1;
-        let maxSteps = v.steps;
-        let stepCost = Math.floor(v.cost / maxSteps);
+        let v = venue, step = 1, maxSteps = v.steps, stepCost = Math.floor(v.cost / maxSteps);
         let overlay = document.createElement('div'); overlay.className = 'venue-overlay';
         function renderStep() {
             let stepHtml = '';
-            for (let i=1; i<=maxSteps; i++) {
-                stepHtml += `<div class="step-dot ${i===step?'active':(i<step?'completed':'')}">${i}</div>`;
-            }
+            for (let i=1; i<=maxSteps; i++) stepHtml += `<div class="step-dot ${i===step?'active':(i<step?'completed':'')}">${i}</div>`;
             overlay.innerHTML = `
                 <div class="venue-container">
                     <div class="venue-header">${v.icon} ${v.name} ${v.icon}</div>
-                    <div class="venue-content">
-                        <div>${v.desc || "放松身心"}</div>
-                        <div>第 ${step} / ${maxSteps} 回合</div>
-                        <div class="progress-steps">${stepHtml}</div>
-                        <div id="venueMsg" style="margin-top:12px;">⏳ 进行中...</div>
-                    </div>
-                    <div class="venue-actions">
-                        <button class="venue-btn" id="venueContinue">⏩ 继续 (${stepCost}金)</button>
-                        <button class="venue-btn" id="venueExit">🚪 离开</button>
-                    </div>
+                    <div class="venue-art"><pre>${v.art}</pre></div>
+                    <div class="venue-story">${v.story}</div>
+                    <div class="progress-steps">${stepHtml}</div>
+                    <div id="venueMsg" style="text-align:center; font-size:0.8rem;">第 ${step} / ${maxSteps} 回合</div>
+                    <div class="venue-actions"><button class="venue-btn" id="venueContinue">⏩ 继续 (${stepCost}金)</button><button class="venue-btn" id="venueExit">🚪 离开</button></div>
                 </div>`;
             document.body.appendChild(overlay);
             document.getElementById('venueContinue').onclick = () => {
@@ -416,7 +306,7 @@
                 if (stepStamina) { game.stamina = Math.min(100, game.stamina + stepStamina); if(stepStamina>0) showDamageNumber(stepStamina,true); }
                 if (stepSanity) { game.sanity = Math.min(100, game.sanity + stepSanity); if(stepSanity>0) showDamageNumber(stepSanity,true); }
                 if (stepPower) game.hiddenPower = Math.min(100, game.hiddenPower + stepPower);
-                if (stepResearch) game.research = Math.min(200, game.research + stepResearch);
+                if (stepResearch) game.research = Math.min(250, game.research + stepResearch);
                 if (v.item && step === maxSteps) { game.inventory[v.item] = (game.inventory[v.item]||0)+1; document.getElementById('venueMsg').innerHTML = `✨ 获得 ${v.item}！`; }
                 refreshUI(); checkSanity();
                 step++;
@@ -428,80 +318,212 @@
         renderStep();
     }
     
-    function explore() {
-        if (game.stamina <= 5) { document.getElementById('eventLog').innerHTML = "体力不支，无法探索！请去饭店或酒店恢复。"; flickerLog(); return; }
-        let mobChance = Math.random();
-        if (mobChance < 0.35) {
-            let randomMob = mobs[Math.floor(Math.random() * mobs.length)];
-            let narratives = ["你听到角落传来窸窣声...", "空气中弥漫着腐败的甜味，一道黑影扑来！", "墙壁上裂开一道口子，蠕动的触须伸了出来。"];
-            startMobBattle(randomMob, narratives[Math.floor(Math.random() * narratives.length)]);
-        } else {
-            let randomEvent = storyEvents[Math.floor(Math.random() * storyEvents.length)];
-            triggerStoryEvent(randomEvent);
-        }
-        if (game.research >= 200 && game.stage === 1) { game.stage = 2; renderGame(); }
-        checkPlotTriggers();
-        renderGame();
-    }
-    function meditate() {
-        if (game.sanity < 8) { document.getElementById('eventLog').innerHTML = "精神不足，无法冥想！"; flickerLog(); return; }
-        let gain = 4 + Math.random() * 12;
-        game.hiddenPower = Math.min(100, game.hiddenPower + gain);
-        game.sanity -= 6; game.stamina -= 2;
+    const storyEvents = [
+        { name: "废弃研究所", text: "实验日志记录着太岁的恐怖。", res: 14, stam: -2, power: 1, sanity: -3, gold: 0 },
+        { name: "染血的笔记", text: "「不要吃超过指甲盖大小。」", res: 12, stam: -1, power: 2, sanity: -2, gold: 0 },
+        { name: "以太喷泉", text: "异能微微颤动。", res: 5, stam: 2, power: 6, sanity: 2, gold: 0 },
+        { name: "神秘祭坛", text: "你看到无数星球的毁灭。", res: 18, stam: -8, power: 3, sanity: -6, gold: 0 },
+        { name: "废弃保险箱", text: "获得金币和以太结晶。", res: 3, stam: 0, power: 0, sanity: 0, gold: 80, item: { "以太结晶": 1 } }
+    ];
+    function triggerStoryEvent(ev) {
+        game.research = Math.min(250, game.research + (ev.res || 0));
+        game.hiddenPower = Math.min(100, game.hiddenPower + (ev.power || 0));
+        game.stamina = Math.min(100, Math.max(0, game.stamina + (ev.stam || 0)));
+        game.sanity = Math.min(100, Math.max(0, game.sanity + (ev.sanity || 0)));
+        game.gold += (ev.gold || 0);
+        if (ev.item) for (let [k,v] of Object.entries(ev.item)) game.inventory[k] = (game.inventory[k] || 0) + v;
         refreshUI(); checkSanity();
-        document.getElementById('eventLog').innerHTML = `🧘 异能 +${Math.floor(gain)}，精神-6，体力-2。`;
+        document.getElementById('eventLog').innerHTML = `${ev.name}：${ev.text}`;
         flickerLog(); renderGame();
     }
+    function explore() {
+        if (game.stamina <= 5) { document.getElementById('eventLog').innerHTML = "体力不支！"; flickerLog(); return; }
+        let mobChance = Math.random();
+        if (mobChance < 0.35) startMobBattle(mobs[Math.floor(Math.random() * mobs.length)], "你听到角落传来窸窣声...");
+        else triggerStoryEvent(storyEvents[Math.floor(Math.random() * storyEvents.length)]);
+        if (game.research >= 250 && game.stage === 1) { game.stage = 2; renderGame(); }
+        checkPlotTriggers(); renderGame();
+    }
+    function meditate() {
+        if (game.sanity < 8) { document.getElementById('eventLog').innerHTML = "精神不足！"; flickerLog(); return; }
+        let gain = 4 + Math.random() * 12;
+        game.hiddenPower = Math.min(100, game.hiddenPower + gain);
+        game.sanity -= 6; game.stamina -= 2; refreshUI(); checkSanity();
+        document.getElementById('eventLog').innerHTML = `🧘 异能 +${Math.floor(gain)}，精神-6，体力-2。`; flickerLog(); renderGame();
+    }
     function checkPlotTriggers() {
-        if (game.stage === 1 && game.research >= 50 && !game.plotFlags.metInformant && !game.plotFlags.branch1Triggered) {
+        if (game.stage === 1 && game.research >= 80 && !game.plotFlags.metInformant && !game.plotFlags.branch1Triggered) {
             game.plotFlags.branch1Triggered = true;
-            let overlay = document.createElement('div'); overlay.className = 'choice-overlay';
-            overlay.innerHTML = `<div class="choice-dialog"><div>一个戴着兜帽的人拦住了你：「我知道太岁的真相，但需要你帮我一个忙。」</div>
-                <div style="margin-top:15px; display:flex; gap:10px;"><button class="choice" id="trust">🤝 相信他</button><button class="choice" id="distrust">🔍 拒绝</button></div></div>`;
+            let overlay = document.createElement('div'); overlay.style.position='fixed'; overlay.style.top=0; overlay.style.left=0; overlay.style.width='100%'; overlay.style.height='100%'; overlay.style.background='rgba(0,0,0,0.9)'; overlay.style.display='flex'; overlay.style.justifyContent='center'; overlay.style.alignItems='center'; overlay.style.zIndex=3000;
+            overlay.innerHTML = `<div style="background:#1e2a2a; border-radius:28px; width:400px; padding:20px; border:2px solid #dba642;"><div>灰鸦拦住你：「我知道太岁的真相，需要你帮我一个忙。」</div><div style="display:flex; gap:10px; margin-top:15px;"><button class="choice" id="trust">🤝 相信他</button><button class="choice" id="distrust">🔍 拒绝</button></div></div>`;
             document.body.appendChild(overlay);
-            document.getElementById('trust').onclick = () => { overlay.remove(); game.plotFlags.metInformant = true; game.research += 15; refreshUI(); document.getElementById('eventLog').innerHTML = "情报商给了你一个坐标，调查+15。"; renderGame(); };
+            document.getElementById('trust').onclick = () => { overlay.remove(); game.plotFlags.metInformant = true; game.research += 15; refreshUI(); document.getElementById('eventLog').innerHTML = "灰鸦给了你一个坐标，调查+15。"; renderGame(); };
             document.getElementById('distrust').onclick = () => { overlay.remove(); document.getElementById('eventLog').innerHTML = "你拒绝了，但心中隐隐后悔。"; renderGame(); };
         }
     }
-    function startTianzunBattle() { alert("天尊战斗待后续完善，你先提升实力吧！"); }
-    function finalBattle(opt) { game.ending = (opt==='awaken'||Math.random()<0.5)?'awaken':'victory'; renderGame(); }
-    function resetGame() { location.reload(); }
     
-    // ========== 剧情回顾函数 ==========
-    function showStoryRecap() {
-        let overlay = document.createElement('div');
-        overlay.className = 'story-recap-overlay';
+    function startTianzunBattle() {
+        let animDiv = document.createElement('div'); animDiv.style.position='fixed'; animDiv.style.top='50%'; animDiv.style.left='50%'; animDiv.style.transform='translate(-50%,-50%)'; animDiv.style.zIndex='2001'; animDiv.style.background='#000'; animDiv.style.padding='20px'; animDiv.style.borderRadius='40px'; animDiv.style.border='2px solid red'; animDiv.style.color='red'; animDiv.style.fontSize='1.5rem'; animDiv.innerText='👹 半同化体·天尊 出现！ 👹'; document.body.appendChild(animDiv); setTimeout(()=>animDiv.remove(),1500);
+        let bossHp = 200, playerHp = 100, playerAtk = 14 + Math.floor(game.hiddenPower / 12), bossAtk = 18;
+        let overlay = document.createElement('div'); overlay.className = 'battle-overlay';
         overlay.innerHTML = `
-            <div class="story-recap-container">
-                <div class="story-recap-header">📖 太岁·孤狩者 完整剧情 📖</div>
-                <div class="story-recap-content">${fullStoryText.replace(/\n/g, '<br>')}</div>
-                <button class="story-recap-close">✖ 关闭</button>
-            </div>
-        `;
+            <div class="battle-container" style="border-color:#dd6644;">
+                <div class="battle-header" style="background:#2a1a1a;">👹 半同化体-天尊 👹</div>
+                <div class="battle-art"><pre>   ███████\n  █████████\n  ██ ███ ██\n  █████████</pre></div>
+                <div class="battle-enemy"><span>天尊·腐化之躯</span><div><span id="bossHpText">❤️ ${bossHp}</span><div class="hp-bar"><div id="bossHpFill" style="width:100%" class="hp-fill"></div></div></div></div>
+                <div class="battle-player"><span>🧙 孤狩者</span><div><span id="bossPlayerHpText">❤️ ${playerHp}</span><div class="hp-bar"><div id="bossPlayerHpFill" style="width:100%; background:#44aa44;" class="hp-fill"></div></div></div></div>
+                <div class="battle-actions"><button class="battle-btn" id="bossAttackBtn">⚔️ 斩击</button><button class="battle-btn" id="bossSkillBtn">✨ 以太爆破 (8精神)</button><button class="battle-btn" id="bossHealBtn">💊 急救</button></div>
+                <div class="battle-log" id="bossLog">天尊低吼...</div>
+            </div>`;
         document.body.appendChild(overlay);
-        overlay.querySelector('.story-recap-close').onclick = () => overlay.remove();
+        let currentBossHp = bossHp, currentPlayerHp = playerHp;
+        function updateUI() {
+            document.getElementById('bossHpText').innerHTML = `❤️ ${Math.max(0,currentBossHp)}`;
+            document.getElementById('bossPlayerHpText').innerHTML = `❤️ ${Math.max(0,currentPlayerHp)}`;
+            document.getElementById('bossHpFill').style.width = `${(currentBossHp/bossHp)*100}%`;
+            document.getElementById('bossPlayerHpFill').style.width = `${(currentPlayerHp/playerHp)*100}%`;
+        }
+        function log(msg) { document.getElementById('bossLog').innerHTML = msg; }
+        function checkEnd() {
+            if (currentBossHp <= 0) { overlay.remove(); game.hiddenPower = Math.min(100, game.hiddenPower + 15); game.miniBossDefeated = true; game.stage = 3; game.plotFlags.spiritWorldVictory = true; refreshUI(); renderGame(); return true; }
+            if (currentPlayerHp <= 0) { overlay.remove(); game.stamina = Math.max(5, game.stamina - 25); game.sanity = Math.max(5, game.sanity - 20); game.miniBossDefeated = true; game.stage = 3; refreshUI(); renderGame(); return true; }
+            return false;
+        }
+        function playerAction(dmg, cost=0) {
+            if (cost && game.sanity < cost) { log("精神不足！"); return; }
+            if (cost) { game.sanity -= cost; refreshUI(); checkSanity(); }
+            currentBossHp -= dmg; showDamageNumber(dmg); log(`⚡ 造成 ${dmg} 伤害！`); updateUI();
+            if (checkEnd()) return;
+            let counter = Math.floor(bossAtk * (0.7 + Math.random() * 0.8));
+            currentPlayerHp -= counter; showDamageNumber(counter); log(`😖 天尊反击造成 ${counter} 伤害！`); updateUI(); checkEnd();
+        }
+        document.getElementById('bossAttackBtn').onclick = () => playerAction(playerAtk + Math.floor(Math.random()*10), 0);
+        document.getElementById('bossSkillBtn').onclick = () => playerAction(playerAtk*2 + Math.floor(Math.random()*14), 8);
+        document.getElementById('bossHealBtn').onclick = () => {
+            if (game.gold < 10 || game.sanity < 5) { log("资源不足！"); return; }
+            game.gold -= 10; game.sanity -= 5; refreshUI();
+            let heal = 20; currentPlayerHp = Math.min(playerHp, currentPlayerHp + heal); showDamageNumber(heal, true); log(`💚 恢复 ${heal} 生命！`); updateUI();
+            let counter = Math.floor(bossAtk * 0.5); currentPlayerHp -= counter; showDamageNumber(counter); log(`😖 天尊趁机攻击造成 ${counter} 伤害！`); updateUI(); checkEnd();
+        };
+        updateUI();
     }
     
-    // ========== 主渲染（结局部分增加回顾按钮） ==========
+    function startFinalBoss() {
+        let animDiv = document.createElement('div'); animDiv.style.position='fixed'; animDiv.style.top='50%'; animDiv.style.left='50%'; animDiv.style.transform='translate(-50%,-50%)'; animDiv.style.zIndex='2001'; animDiv.style.background='#000'; animDiv.style.padding='20px'; animDiv.style.borderRadius='40px'; animDiv.style.border='2px solid #aaf'; animDiv.style.color='#aaf'; animDiv.style.fontSize='1.5rem'; animDiv.innerText='🌀 太岁本体 · 意识网络 🌀'; document.body.appendChild(animDiv); setTimeout(()=>animDiv.remove(),1500);
+        let bossHp = 300, playerHp = 100, playerAtk = 16 + Math.floor(game.hiddenPower / 10), bossAtk = 20;
+        let overlay = document.createElement('div'); overlay.className = 'battle-overlay';
+        overlay.innerHTML = `
+            <div class="battle-container" style="border-color:#aaf;">
+                <div class="battle-header" style="background:#1a1a2a;">🌀 太岁·意识网络 🌀</div>
+                <div class="battle-art"><pre>    ░█████░\n   █████████\n  ██ ███ ██\n  █████████\n    ░█████░</pre></div>
+                <div class="battle-enemy"><span>太岁·噬星者</span><div><span id="finalHpText">❤️ ${bossHp}</span><div class="hp-bar"><div id="finalHpFill" style="width:100%" class="hp-fill"></div></div></div></div>
+                <div class="battle-player"><span>🧙 孤狩者</span><div><span id="finalPlayerHpText">❤️ ${playerHp}</span><div class="hp-bar"><div id="finalPlayerHpFill" style="width:100%; background:#44aa44;" class="hp-fill"></div></div></div></div>
+                <div class="battle-actions"><button class="battle-btn" id="finalAttackBtn">⚔️ 意志斩</button><button class="battle-btn" id="finalSkillBtn">✨ 以太风暴 (10精神)</button><button class="battle-btn" id="finalHealBtn">💊 急救</button></div>
+                <div class="battle-log" id="finalLog">太岁的低语冲击着你的意识...</div>
+            </div>`;
+        document.body.appendChild(overlay);
+        let currentBossHp = bossHp, currentPlayerHp = playerHp;
+        function updateUI() {
+            document.getElementById('finalHpText').innerHTML = `❤️ ${Math.max(0,currentBossHp)}`;
+            document.getElementById('finalPlayerHpText').innerHTML = `❤️ ${Math.max(0,currentPlayerHp)}`;
+            document.getElementById('finalHpFill').style.width = `${(currentBossHp/bossHp)*100}%`;
+            document.getElementById('finalPlayerHpFill').style.width = `${(currentPlayerHp/playerHp)*100}%`;
+        }
+        function log(msg) { document.getElementById('finalLog').innerHTML = msg; }
+        function checkEnd() {
+            if (currentBossHp <= 0) { overlay.remove(); renderEndingChoice(); return true; }
+            if (currentPlayerHp <= 0) { overlay.remove(); game.ending = "腐化"; renderGame(); return true; }
+            return false;
+        }
+        function playerAction(dmg, cost=0) {
+            if (cost && game.sanity < cost) { log("精神不足！"); return; }
+            if (cost) { game.sanity -= cost; refreshUI(); checkSanity(); }
+            currentBossHp -= dmg; showDamageNumber(dmg); log(`⚡ 造成 ${dmg} 伤害！`); updateUI();
+            if (checkEnd()) return;
+            let counter = Math.floor(bossAtk * (0.6 + Math.random() * 0.7));
+            currentPlayerHp -= counter; showDamageNumber(counter); log(`😖 太岁精神冲击造成 ${counter} 伤害！`); updateUI(); checkEnd();
+        }
+        document.getElementById('finalAttackBtn').onclick = () => playerAction(playerAtk + Math.floor(Math.random()*12), 0);
+        document.getElementById('finalSkillBtn').onclick = () => playerAction(playerAtk*2 + Math.floor(Math.random()*18), 10);
+        document.getElementById('finalHealBtn').onclick = () => {
+            if (game.gold < 10 || game.sanity < 5) { log("资源不足！"); return; }
+            game.gold -= 10; game.sanity -= 5; refreshUI();
+            let heal = 20; currentPlayerHp = Math.min(playerHp, currentPlayerHp + heal); showDamageNumber(heal, true); log(`💚 恢复 ${heal} 生命！`); updateUI();
+            let counter = Math.floor(bossAtk * 0.4); currentPlayerHp -= counter; showDamageNumber(counter); log(`😖 太岁趁机攻击造成 ${counter} 伤害！`); updateUI(); checkEnd();
+        };
+        updateUI();
+    }
+    
+    function renderEndingChoice() {
+        let overlay = document.createElement('div'); overlay.style.position='fixed'; overlay.style.top=0; overlay.style.left=0; overlay.style.width='100%'; overlay.style.height='100%'; overlay.style.background='rgba(0,0,0,0.9)'; overlay.style.display='flex'; overlay.style.justifyContent='center'; overlay.style.alignItems='center'; overlay.style.zIndex=3000;
+        overlay.innerHTML = `<div style="background:#1e2a2a; border-radius:28px; width:400px; padding:20px; border:2px solid #dba642;"><div>⚡ 太岁网络崩溃，你的选择将决定结局 ⚡</div><div style="display:flex; gap:12px; margin-top:20px; flex-wrap:wrap;"><button class="choice" id="endBeyond">✨ 超越 · 吸收以太</button><button class="choice" id="endAwaken">🔥 觉醒 · 古老血脉</button><button class="choice" id="endExile">🌑 放逐 · 封印太岁</button></div></div>`;
+        document.body.appendChild(overlay);
+        document.getElementById('endBeyond').onclick = () => { game.ending = "超越"; overlay.remove(); renderGame(); };
+        document.getElementById('endAwaken').onclick = () => { game.ending = "觉醒"; overlay.remove(); renderGame(); };
+        document.getElementById('endExile').onclick = () => { game.ending = "放逐"; overlay.remove(); renderGame(); };
+    }
+    
+    function renderEnding() {
+        const endings = {
+            "超越": { title: "✨ 结局·超越 ✨", desc: "你解析太岁核心，获得了以太操纵之力。猎人协会授予你「有山」称号，你成为行走在人间的传说。" },
+            "觉醒": { title: "🌋 结局·觉醒 🌋", desc: "绝境中，古老猎人的血脉在体内燃烧。以太风暴逆卷，太岁悲鸣着退散。你成为了新一任「守碑人」。", },
+            "放逐": { title: "🌑 结局·放逐 🌑", desc: "你将太岁封印进一枚以太结晶。灰鸦将结晶锁入金库。你离开猎人网站，隐姓埋名。" },
+            "腐化": { title: "💀 结局·腐化 💀", desc: "你的意识被太岁网络吞噬。你成了新的「半同化体」，徘徊在明月研究所。" },
+            "洞真": { title: "🏔️ 结局·洞真 🏔️", desc: "你拒绝晋升有山，在猎人网站建立了「以太异常」专项组。故事还在继续。" },
+            "有山": { title: "⛰️ 结局·有山 ⛰️", desc: "你成为了「有山」十席之一。你正在筹备远征，去往星图上的下一个坐标。" }
+        };
+        const end = endings[game.ending] || endings["超越"];
+        return `${end.title}\n\n${end.desc}`;
+    }
+    
+    const fullStoryText = `《太岁·孤狩者》—— 完整剧情回顾
+
+　　昏暗的猎人网站大厅里，一则不起眼的“普通”任务挂在公告栏最角落——「调查代号“太岁”的未知存在」。没有人知道太岁是什么，也没有人在意。但你和三名同伴——四个刚注册的猎人——却隐隐感到一丝不安。
+
+　　你们接下了任务，前往废弃的研究所。那里残留的实验日志揭示了一个恐怖的真相：太岁是一种天外来物，它并非简单的生物，而是一种拥有自我意志的“寄生思想”。每降临一个星球，它就会缓慢地吞噬星球的生命、记忆、思想，让整个世界在不知不觉中死去。然而，生物若食用极少量太岁，却能获得长生与无病无灾。这一致命的“馈赠”，正是太岁散播的诱饵。
+
+　　你们调查得越深，接触到的太岁痕迹就越多，也越发现这并非普通任务。实际上，只有达到“通幽”等级的猎人才能活着回来。但你们四位体内隐藏着某种特殊力量——尽管你们自己并不完全知晓。
+
+　　终于，你们遇到了第一个真正的敌人：半同化体·天尊。他曾是一名强大的猎人，因过度吞食太岁而失去自我，变成了半人半太岁的怪物。在激战中，你们拼尽全力将他击败。临死前，天尊嘶哑地低语：“别……别重蹈覆辙……太岁会……同化一切……不要吃太多……”他的遗言让你们明白了太岁的同化机制——食用微量可长寿，过量则被吞噬意志。
+
+　　带着这份真相，你们继续深入。在深渊般的巢穴中心，你们见到了太岁的本体：一团蠕动的、不断低语的肉山。它的力量远超想象。战斗惨烈而绝望，你们几乎被同化。
+
+　　—— 超越结局 ——
+　　你们凭借着顽强的意志和逐渐觉醒的异能，最终斩开了太岁的核心。那一刻，星辰般的光芒涌入体内，你们解析了太岁的吞噬原理，并将其转化为自己的力量。猎人协会将你们从“洞真”晋升至传说中的“有山”之位。你们不再是普通猎人，而是行走于人间的神话。
+
+　　—— 其他结局 ——
+　　若选择觉醒或放逐，你们会以不同的方式守护这个世界。无论哪一个结局，你们的名字都刻在了猎人网站的传说中。而太岁的残骸，仍会在某个星系漂流，等待下一个猎物……
+
+　　但那是另一个故事了。`;
+    
+    function showFullStory() {
+        let overlay = document.createElement('div'); overlay.className = 'story-recap-overlay';
+        overlay.innerHTML = `
+            <div style="background:#0a121c; border-radius:32px; width:700px; max-width:90%; border:2px solid #dba642; overflow:hidden; display:flex; flex-direction:column; max-height:85%;">
+                <div style="background:#1a2a1a; padding:12px; text-align:center; font-size:1.2rem; font-weight:bold; color:#ffcc66;">📖 太岁·孤狩者 完整剧情 📖</div>
+                <div style="padding:20px; overflow-y:auto; color:#e6e0c5; font-family:'Segoe UI',Georgia,serif; font-size:0.9rem; line-height:1.6; white-space:pre-wrap;">${fullStoryText.replace(/\n/g,'<br>')}</div>
+                <button id="closeStoryBtn" style="background:#2a3a44; border:none; padding:8px 20px; margin:12px auto; border-radius:40px; color:white; cursor:pointer;">✖ 关闭</button>
+            </div>`;
+        document.body.appendChild(overlay);
+        document.getElementById('closeStoryBtn').onclick = () => overlay.remove();
+    }
+    
+    function resetGame() { location.reload(); }
+    
     function renderGame() {
         const storyDiv = document.getElementById('storyArea');
         const choicesDiv = document.getElementById('choicesPanel');
         choicesDiv.innerHTML = '';
         if (game.ending) {
-            storyDiv.innerHTML = game.ending === 'victory' 
-                ? "✨ 结局·超越 ✨\n\n你解析太岁核心，获得星辰原初之力。猎人协会授予「有山」称号，传说永存。"
-                : "🌋 结局·觉醒 🌋\n\n绝境中封印血脉苏醒！以太风暴逆卷，太岁悲鸣退散。你成为行走于边界的守护者。";
-            choicesDiv.innerHTML = `
-                <button class="choice" id="resetBtn">🌱 轮回·再临</button>
-                <button class="choice" id="recapBtn">📖 回顾完整故事</button>
-            `;
+            let endingText = renderEnding();
+            storyDiv.innerHTML = endingText;
+            let recapButton = (game.ending === "超越") ? `<button class="choice" id="recapBtn">📖 回顾完整故事</button>` : '';
+            choicesDiv.innerHTML = `<button class="choice" id="resetBtn">🌱 轮回·再临</button>${recapButton}<button class="choice" id="exitBtn">🚪 退出游戏</button>`;
             document.getElementById('resetBtn')?.addEventListener('click', resetGame);
-            document.getElementById('recapBtn')?.addEventListener('click', showStoryRecap);
+            if (game.ending === "超越") document.getElementById('recapBtn')?.addEventListener('click', showFullStory);
+            document.getElementById('exitBtn')?.addEventListener('click', () => { if(confirm('确定要关闭游戏吗？')) window.close(); else alert('点击“轮回”重新开始'); });
             return;
         }
-        // 其余 stage 逻辑与原完全相同（此处省略以节省篇幅，实际运行时会包含完整游戏流程）
-        // 由于代码长度限制，下面的 stage 分支仅保留关键框架，实际游戏功能已在之前版本中完整实现。
-        // 为了确保游戏可玩，这里将原版的完整 stage 逻辑重新放入（略写核心，但之前已测试可用）。
         if (game.stage === 0) {
             storyDiv.innerHTML = "🕯️ 猎人之厅\n\n「任务『太岁』，七名猎人失踪…你确定继续吗？」";
             choicesDiv.innerHTML = `<button class="choice" id="startBtn">🌑 接受调查</button><div class="row-btns"><button class="sec-btn" id="saveBtn">保存</button><button class="sec-btn" id="loadBtn">读取</button></div>`;
@@ -511,14 +533,14 @@
             return;
         }
         if (game.stage === 1) {
-            let canFight = (game.research>=80 && !game.miniBossDefeated);
-            storyDiv.innerHTML = `🌫️ 调查进度 ${game.research}/200 | 异能 ${game.hiddenPower}%\n${game.plotFlags.metInformant ? "情报商曾给你线索，太岁本体在深渊。" : "你独自徘徊在废弃研究所。"}\n\n⚠️ 体力/精神只能通过都市场所恢复！`;
+            let canFight = (game.research>=120 && !game.miniBossDefeated);
             let venueBtns = venues.map(v => `<button class="choice venue-btn" data-venue-name="${v.name}">${v.icon} ${v.name} (${v.cost}金, ${v.steps}回合)</button>`).join('');
+            storyDiv.innerHTML = `🌫️ 调查进度 ${game.research}/250 | 异能 ${game.hiddenPower}%\n${game.plotFlags.metInformant ? "灰鸦的线索指向明月矿坑。" : "废弃研究所里飘荡着低语。"}\n\n⚠️ 体力/精神只能通过都市场所恢复！`;
             choicesDiv.innerHTML = `
                 <button class="choice" id="exploreBtn">🔎 深入调查</button>
                 <button class="choice" id="meditateBtn">🧘 冥想觉醒</button>
                 <button class="choice" id="styleBtn">⚙️ 切换流派 (${game.combatStyle})</button>
-                <div style="font-size:0.8rem; color:#aa9966;">━━ 都市场所 ━━</div>
+                <div style="font-size:0.8rem; color:#aa9966;">━━ 都市场所 (独立剧情) ━━</div>
                 ${venueBtns}
                 ${canFight ? `<button class="choice" id="miniBtn">⚠️ 挑战半同化体-天尊</button>` : ''}
                 <div class="row-btns"><button class="sec-btn" id="saveBtn">保存</button><button class="sec-btn" id="loadBtn">读取</button></div>`;
@@ -541,9 +563,22 @@
             document.getElementById('loadBtn')?.addEventListener('click',()=>{ let r=localStorage.getItem('taisui_final'); if(r){ Object.assign(game,JSON.parse(r)); refreshUI(); renderGame(); } });
             return;
         }
-        if (game.stage === 2) { storyDiv.innerHTML = "📜 守碑人显现：「太岁以长生为饵同化众生。」"; game.hunterRank = Math.max(4, game.hunterRank); choicesDiv.innerHTML = `<button class="choice" id="abyssBtn">🌀 前往深渊</button>`; document.getElementById('abyssBtn')?.addEventListener('click',()=>{ game.stage=4; renderGame(); }); return; }
-        if (game.stage === 3) { storyDiv.innerHTML = "🏛️ 准备最终决战"; choicesDiv.innerHTML = `<button class="choice" id="trainBtn">⚡ 苦修</button><button class="choice" id="relicBtn">📿 遗物</button><button class="choice" id="finalBtn">🗡️ 决战</button>`; document.getElementById('trainBtn')?.addEventListener('click',()=>{ if(game.sanity>=8){ game.hiddenPower+=10; game.sanity-=8; refreshUI(); renderGame(); } }); document.getElementById('finalBtn')?.addEventListener('click',()=>{ game.stage=4; renderGame(); }); return; }
-        if (game.stage === 4) { storyDiv.innerHTML = `🌌 太岁真身\n异能 ${game.hiddenPower}%`; choicesDiv.innerHTML = `<button class="choice" id="normalFight">⚔️ 意志对抗</button><button class="choice" id="awakenFight">✨ 觉醒</button>`; document.getElementById('normalFight')?.addEventListener('click',()=>finalBattle('normal')); document.getElementById('awakenFight')?.addEventListener('click',()=>finalBattle('awaken')); return; }
+        if (game.stage === 2) {
+            storyDiv.innerHTML = "📜 守碑人显现：「太岁以长生为饵，同化众生。只有进入它的精神网络才能击败它。」";
+            game.hunterRank = Math.max(4, game.hunterRank);
+            choicesDiv.innerHTML = `<button class="choice" id="abyssBtn">🌀 进入精神世界 · 决战太岁</button>`;
+            document.getElementById('abyssBtn')?.addEventListener('click',()=>{ game.stage=4; startFinalBoss(); });
+            return;
+        }
+        if (game.stage === 3) {
+            storyDiv.innerHTML = "🏛️ 狩猎间隙 · 准备最终决战";
+            choicesDiv.innerHTML = `<button class="choice" id="trainBtn">⚡ 苦修异能</button><button class="choice" id="relicBtn">📿 搜索遗物</button><button class="choice" id="finalBtn">🗡️ 挑战太岁本体</button>`;
+            document.getElementById('trainBtn')?.addEventListener('click',()=>{ if(game.sanity>=8){ game.hiddenPower+=10; game.sanity-=8; refreshUI(); renderGame(); } });
+            document.getElementById('relicBtn')?.addEventListener('click',()=>{ let r=Math.random(); if(r<0.3) game.inventory["以太结晶"]++; else if(r<0.6) game.inventory["护符"]++; refreshUI(); renderGame(); });
+            document.getElementById('finalBtn')?.addEventListener('click',()=>{ game.stage=4; startFinalBoss(); });
+            return;
+        }
+        if (game.stage === 4) { }
     }
     refreshUI(); renderGame();
 </script>
